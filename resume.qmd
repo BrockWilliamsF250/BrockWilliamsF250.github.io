@@ -1,0 +1,47 @@
+---
+title: "Resume"
+pagetitle: "Resume"
+description: "Brock Williams’s project experience, methods, and contact information."
+css: styles.css
+---
+
+```{=html}
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Main navigation">
+  <div class="wrap bar-inner">
+    <a class="brand" href="index.html" aria-label="Brock Williams, home">BW<span class="brand-dot">.</span></a>
+    <div class="nav-links"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="resume.html" aria-current="page">Resume</a></div>
+  </div>
+</nav>
+<header class="page-hero"><div class="wrap"><p class="eyebrow">Experience &amp; skills</p><h1>Resume</h1><p class="role">Brock Williams</p><p class="lede">Project experience in operations research, optimization, and simulation.</p><div class="links"><a class="btn primary" href="mailto:bmw064@uark.edu">bmw064@uark.edu</a><a class="btn" href="https://github.com/BrockWilliamsF250">GitHub profile <span aria-hidden="true">↗</span></a></div></div></header>
+<main id="main"><section class="block" id="experience" aria-labelledby="experience-heading">
+      <div class="wrap">
+        <p class="eyebrow">Course project &amp; methods</p>
+        <h2 id="experience-heading">Project experience</h2>
+        <p class="lede">The methods and tools behind the Cubs team project.</p>
+        <div class="experience-grid">
+          <div>
+            <h3 class="section-label">Operations research</h3>
+            <div class="experience-item">
+              <span class="meta">Fall 2026 · Team project</span>
+              <h4>Chicago Cubs pitching optimization</h4>
+              <p>INEG 26103 · Intro to Operations Research</p>
+              <p>Team: Brock Williams &amp; Sam Brown</p>
+            </div>
+          </div>
+          <dl class="skills">
+            <div><dt>Optimization</dt><dd>Two-stage stochastic integer programming, roster selection, budget constraints, and scenario-based innings allocation.</dd></div>
+            <div><dt>Simulation &amp; analysis</dt><dd>Monte Carlo injury scenarios, expected WAR comparisons, and sensitivity analysis across pitching budgets.</dd></div>
+            <div><dt>Project toolkit</dt><dd>AMPL, CPLEX, Python, NumPy, Matplotlib, Excel, and Google Colab.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section><section class="block" aria-labelledby="resume-project-heading"><div class="wrap"><h2 id="resume-project-heading">See the work</h2><p class="lede">The full Cubs project explains the model, the data, and the results.</p><a class="btn" href="posts/cubs-pitching/index.html">Read the Cubs project <span aria-hidden="true">→</span></a></div></section></main>
+<footer>
+  <div class="wrap footer-inner">
+    <div><a class="footer-name" href="index.html">Brock Williams</a><p>Operations research &amp; analytics · E-Portfolio</p></div>
+    <a class="back-top" href="mailto:bmw064@uark.edu">bmw064@uark.edu <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="wrap credit">Design inspired by <a href="https://sambrown1244.github.io/">Sam Brown’s portfolio</a>. Cubs project completed with Sam Brown.</div>
+</footer>
+```

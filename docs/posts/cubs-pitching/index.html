@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Brock Williams">
+<meta name="author" content="Sam Brown">
+<meta name="description" content="A two-stage stochastic integer program that selects the Chicago Cubs’ 2027 pitching staff and evaluates it across 200 injury seasons.">
+
+<title>Injury-Proof Cubs Pitching – Brock Williams</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<link href="../../assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-html-1bd2906f7cde3ebe504a953173599db5.min.css" rel="stylesheet" append-hash="true" data-mode="light">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<meta name="theme-color" content="#F2F4EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Public+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../../assets/cubs.css">
+<link rel="stylesheet" href="../../assets/site-shell.css">
+</head>
+
+<body>
+
+
+<!-- Visible page titles are provided by each custom page header. -->
+
+
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Main navigation">
+  <div class="wrap bar-inner">
+    <a class="brand" href="../../index.html" aria-label="Brock Williams, home">BW<span class="brand-dot">.</span></a>
+    <div class="nav-links"><a href="../../index.html">Home</a><a href="../../projects.html" aria-current="page">Projects</a><a href="../../resume.html">Resume</a></div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Operations research · Stochastic optimization</p>
+    <h1>Building an injury-proof Cubs pitching staff</h1>
+    <p class="sub">Every offseason, MLB teams spend millions on pitchers, and about 45% of pitchers land on the injured list. We built an optimization model that picks the Chicago Cubs' 2027 pitching staff while planning for injuries nobody can predict.</p>
+    <p class="byline">
+      <span><strong>Team:</strong> Brock Williams &amp; <a href="https://sambrown1244.github.io/" target="_blank" rel="noopener">Sam Brown</a></span>
+      <span><strong>Course:</strong> INEG 26103, Intro to Operations Research, Fall 2026</span>
+      <span><strong>Tools:</strong> AMPL, CPLEX, Python</span>
+    </p>
+    <div class="stats">
+      <div><div class="n">+0.92</div><div class="l">WAR per season from planning for injuries (about one win)</div></div>
+      <div><div class="n">200</div><div class="l">simulated injury seasons the roster has to survive</div></div>
+      <div><div class="n">53</div><div class="l">real free-agent pitchers with predicted contract prices</div></div>
+      <div><div class="n">~13,600</div><div class="l">decision variables in the integer program</div></div>
+    </div>
+  </div>
+</header>
+
+<main id="main"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+<section class="block" id="summary">
+  <div class="wrap">
+    <h2>Project summary &amp; skills</h2>
+    <p class="lede">A two-stage stochastic integer program, fed by an injury simulation built on three seasons of real injured-list data.</p>
+
+    <div class="two">
+      <dl class="facts">
+        <div><dt>The question</dt><dd>With a fixed pitching budget, which free agents should the Cubs sign and which current pitchers should they keep, so the staff produces the most value even after injuries?</dd></div>
+        <div><dt>The model</dt><dd>Stage 1 picks one roster in the offseason (yes/no for each pitcher). Stage 2 plays out 200 simulated seasons, each with different injuries, and assigns innings to whoever is healthy. Minor-league call-ups cover the rest. The objective is expected pitching WAR across all 200 seasons, subject to budget, roster size, a full rotation, left-handed relievers and existing contracts.</dd></div>
+        <div><dt>The data</dt><dd>2027 Steamer projections and 2024–26 stats from FanGraphs, MLB Trade Rumors contract predictions, 162 injured-list stints from 2024–26, and a budget estimated from league payroll history (about $127M).</dd></div>
+        <div><dt>IE concept</dt><dd>Decision-making under uncertainty: stochastic programming with sample average approximation, and the <em>value of the stochastic solution</em>, which measures what planning for uncertainty is worth compared to planning for the average case.</dd></div>
+      </dl>
+      <div>
+        <h3 style="margin-top:0">Methods and tools used</h3>
+        <ul class="skills">
+          <li><b>Mathematical modeling:</b> writing a two-stage stochastic MIP in general terms, with sets, parameters, decision variables and constraints.</li>
+          <li><b>AMPL &amp; CPLEX:</b> coding and solving the model in Google Colab, then sweeping the budget from $90M to $150M.</li>
+          <li><b>Monte Carlo simulation:</b> a Python script that turns injury history into 200 seasons of player availability.</li>
+          <li><b>Data collection &amp; cleaning:</b> combining FanGraphs, MLB Trade Rumors and injury logs into one workbook with documented sources.</li>
+          <li><b>Verification:</b> checking CPLEX against an independent solver (PuLP/HiGHS), and the simulation against league injury rates.</li>
+          <li><b>Communication:</b> an assertion-evidence presentation, a technical appendix and this page.</li>
+        </ul>
+        <ul class="tags"><li>AMPL</li><li>CPLEX</li><li>Python</li><li>NumPy</li><li>matplotlib</li><li>Excel</li><li>Google Colab</li><li>Git</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="block" id="process">
+  <div class="wrap">
+    <h2>Project development process</h2>
+    <p class="lede">The project changed topic once and changed shape several times before it worked.</p>
+
+    <ol class="steps">
+      <li><h4>The original idea: golf course resources</h4><p>We started with Scotsdale Golf Course in Bella Vista: minimize water and bunker sand while maximizing profit. The team measured the greens, fairways and bunkers from map data. The model worked, but the decisions weren't interesting: water was cheap enough that the best plan was to water everything, and the bunkers were too small for sand to matter. When our instructor questioned the decisions, we knew we needed a new problem.</p></li>
+      <li><h4>A new topic with real decisions: the Cubs</h4><p>An MLB offseason is full of yes/no decisions with real prices: sign this pitcher, keep that one. Our first version picked the most projected value under a budget.</p></li>
+      <li><h4>Realizing it was just a knapsack</h4><p>That first version was a textbook knapsack problem, and it assumed every pitcher stays healthy. In reality almost half of pitchers get hurt. That gap became the project: plan for injuries explicitly.</p></li>
+      <li><h4>Turning injuries into numbers</h4><p>We estimated each pitcher's injury probability from his own history blended with the league rate, drew injury lengths from real injured-list stints, and simulated 200 seasons. Each pitcher gets a healthy share of the season in each scenario.</p></li>
+      <li><h4>Solving, checking and extending</h4><p>We solved the model in AMPL/CPLEX, compared it to a plan that ignores injuries, swept the budget, and in our extension converted pitching WAR into projected win-loss records.</p></li>
+    </ol>
+
+    <h3>Roadblocks</h3>
+    <div class="road">
+      <div><h4>A projection source disappeared</h4><p>FanGraphs removed the ZiPS projections we'd started with, so we switched every pitcher to Steamer and kept a ZiPS snapshot for reference.</p></div>
+      <div><h4>A roster limit that was too tight</h4><p>Our first limit of 13 pitchers left over 400 innings to call-ups and almost no room to sign anyone. Teams really use about 20 pitchers a season, so we changed it.</p></div>
+      <div><h4>Colab kept losing our files</h4><p>Every runtime reset wiped uploaded files, so we learned to keep the model, run files and data together and re-upload or mount Google Drive.</p></div>
+      <div><h4>Trusting the solver output</h4><p>To be sure our AMPL code was right, we rebuilt the model with a different solver. Every number matched exactly.</p></div>
+    </div>
+
+    <h3>Expectations vs. results</h3>
+    <p>We expected the injury-aware model to chase durable stars. Instead it bought <strong>rotation depth</strong>: a sixth starter instead of extra relievers. We also didn't expect the simulation to say the Cubs' 2026 injury total was a roughly 1-in-200 season, which suggests injuries cluster in ways our model doesn't capture yet.</p>
+  </div>
+</section>
+
+
+<section class="block" id="highlights">
+  <div class="wrap">
+    <h2>Key features &amp; highlights</h2>
+    <p class="lede">The pieces of the project that carry the most weight, and why each one matters.</p>
+
+    <article class="hl">
+      <div>
+        <h3>The core of the model</h3>
+        <p>Two constraints do most of the work. A pitcher can only throw innings if we signed him <em>and</em> he's healthy in that scenario. Whatever innings our pitchers can't cover go to call-ups, who are worth zero WAR.</p>
+        <p class="why"><b>Why it matters:</b> linking a stage 1 roster decision to stage 2 innings in every scenario is what turns a knapsack into a stochastic program.</p>
+      </div>
+      <figure>
+<pre><code><span class="c"># one roster, evaluated across 200 injury scenarios</span>
+<span class="k">maximize</span> ExpectedWAR:
+  sum {s in S} pi[s] * ( sum {i in T} v[i] * y[i,s]
+                       + sum {j in P} v[j] * w[j,s] );
+
+<span class="c"># a starter pitches only if signed AND healthy</span>
+<span class="k">subject to</span> StarterAvail {i in T, s in S}:
+  y[i,s] &lt;= M[i] * a[i,s] * x[i];
+
+<span class="c"># call-ups (rS) cover whatever the rotation can't</span>
+<span class="k">subject to</span> RotationInnings {s in S}:
+  sum {i in T} y[i,s] + rS[s] = NS;</code></pre>
+        <figcaption>From <code>cubs.mod</code>. x = sign/keep (binary), y = innings, a = healthy share of the season.</figcaption>
+      </figure>
+    </article>
+
+    <article class="hl">
+      <div>
+        <h3>An injury simulation grounded in real data</h3>
+        <p>Each pitcher's injury chance blends his last three seasons with the league rate of 44.5%, so one bad year doesn't define him. Injury lengths are drawn from 162 real injured-list stints.</p>
+        <p class="why"><b>Why it matters:</b> the model is only as believable as its scenarios. The simulation also gave us our most surprising finding: the Cubs lost 1,444 IL days in 2026, more than double a typical simulated season.</p>
+      </div>
+      <figure>
+        <div class="viz" id="viz-il" role="img" aria-label="Histogram of total injured-list days for current Cubs pitchers across 200 simulated seasons, centered near 700 days, with the actual 2026 total of 1,444 days at the far right tail."></div>
+        <figcaption>Total IL days per simulated season for current Cubs pitchers. A typical season costs about 700 days; 2026's 1,444 was reached in 0.5% of seasons.</figcaption>
+      </figure>
+    </article>
+
+    <article class="hl">
+      <div>
+        <h3>Planning for injuries is worth about one win</h3>
+        <p>We compared our roster to one chosen as if everyone stays healthy. Under the same simulated injuries, ours averages <strong>18.41 WAR</strong> to the healthy plan's <strong>17.49</strong>. That difference, the value of the stochastic solution, is 0.92 WAR at the same budget.</p>
+        <p class="why"><b>Why it matters:</b> it puts a number on the idea of "depth." The healthy plan leans on relievers and leaves 23 rotation innings to call-ups; ours leaves just 4.</p>
+      </div>
+      <div class="tablewrap">
+        
+<table class="caption-top">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Injury-aware roster</th>
+<th data-quarto-table-cell-role="th">Everyone-healthy roster</th>
+</tr>
+<tr class="even">
+<td>Free-agent starters</td>
+<td>Skubal, Griffin, Flaherty, Woodruff</td>
+<td>Skubal, Woodruff, Pivetta</td>
+</tr>
+<tr class="odd">
+<td>Free-agent relievers</td>
+<td>Morejón, Chapman</td>
+<td>Morejón, Chapman, Romero, Harvey</td>
+</tr>
+<tr class="even">
+<td>Expected WAR under injuries</td>
+<td class="num"><strong>18.41</strong></td>
+<td class="num">17.49</td>
+</tr>
+<tr class="odd">
+<td>Call-up innings (rotation / bullpen)</td>
+<td class="num">4 / 157</td>
+<td class="num">23 / 72</td>
+</tr>
+</tbody>
+</table>
+
+        <p class="note" style="margin-top:.6rem">Both plans keep Steele, Garrett, Ben Brown and Palencia. Budget ≈ $127M.</p>
+      </div>
+    </article>
+
+    <article class="hl">
+      <div>
+        <h3>What another $10 million buys</h3>
+        <p>We re-solved the model at budgets from $90M to $150M. Expected WAR climbs from 16.29 to 19.58, with each extra $10M worth about 0.4 to 0.7 WAR.</p>
+        <p class="why"><b>Why it matters:</b> a front office doesn't have one fixed budget. The sweep shows the trade-off between spending and value, so the decision-maker can choose the point they're comfortable with.</p>
+      </div>
+      <figure>
+        <div class="viz" id="viz-budget" role="img" aria-label="Line chart of expected pitching WAR against budget from $90M to $150M, rising from 16.29 to 19.58 WAR; our $127M plan sits at 18.41."></div>
+        <figcaption>Optimal expected WAR at each budget, re-solved in CPLEX. Hover a point for details.</figcaption>
+      </figure>
+    </article>
+
+    <article class="hl">
+      <div>
+        <h3>Extension: from WAR to a win-loss record</h3>
+        <p>We converted pitching WAR into wins (replacement-level team + the 2026 offense + pitching WAR), which predicts 91 wins for the real 2026 Cubs, close to their actual 89. Then we projected both rosters in three seasons: no injuries, the median season, and the worst of 200.</p>
+        <p class="why"><b>Why it matters:</b> it shows the plan works like insurance. With no injuries the healthy roster is half a win better, but in the median and worst seasons ours is about a win better, and its record varies less.</p>
+      </div>
+      <figure>
+        <div class="viz" id="viz-records" role="img" aria-label="Projected 2027 wins for both rosters versus the Cubs' actual 89 wins in 2026. Injury-aware roster: 106 with no injuries, 104 in the median season, 97 in the worst of 200. Everyone-healthy roster: 107, 103 and 96."></div>
+        <figcaption>Projected 2027 records for both rosters vs. the actual 2026 Cubs. Optimistic, since it assumes the 2026 offense repeats.</figcaption>
+      </figure>
+    </article>
+
+    <article class="hl">
+      <div>
+        <h3>Honest about the limits</h3>
+        <p>Injuries in our simulation are independent, fWAR undervalues high-leverage relievers, we model one season (no contract length or aging), and every free agent signs at his predicted price.</p>
+        <p class="why"><b>Why it matters:</b> these assumptions make the absolute numbers optimistic, but both rosters face the same ones, so the comparison between them holds. Modeling clustered injuries is the natural next step.</p>
+      </div>
+      <div>
+        <p class="note" style="margin-top:0"><strong style="color:var(--ink)">How we used AI.</strong> We used Claude as a research and modeling partner: it pointed out that our first idea was a knapsack, helped gather data, and drafted the simulation and AMPL code. We verified everything independently, and our full AI-use documentation is in the project appendix.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+
+
+</main>
+
+<div class="project-return wrap"><a class="btn" href="../../projects.html">← Back to projects</a></div>
+<footer>
+  <div class="wrap footer-inner">
+    <div><a class="footer-name" href="../../index.html">Brock Williams</a><p>Operations research &amp; analytics · E-Portfolio</p></div>
+    <a class="back-top" href="mailto:bmw064@uark.edu">bmw064@uark.edu <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="wrap credit">Project description and charts adapted from the <a href="https://sambrown1244.github.io/cubs-pitching.html">original team project page</a>. Cubs project completed with Sam Brown.</div>
+</footer>
+
+<script src="../../assets/cubs-charts.js"></script>
+
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+    tabsets.forEach(function(tabset) {
+      const tabby = new Tabby('#' + tabset.id);
+    });
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/BrockWilliamsF250\.github\.io\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+
+
+
+
+</body></html>

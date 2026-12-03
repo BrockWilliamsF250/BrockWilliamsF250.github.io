@@ -1,0 +1,32 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - projects.qmd
+    - resume.qmd
+    - posts/cubs-pitching/index.qmd
+  resources:
+    - assets/
+    - .nojekyll
+
+website:
+  title: "Brock Williams"
+  site-url: "https://BrockWilliamsF250.github.io/"
+  favicon: assets/favicon.svg
+  search: false
+  navbar: false
+
+format:
+  html:
+    theme: none
+    page-layout: custom
+    toc: false
+    anchor-sections: false
+    code-copy: false
+    template-partials:
+      - _includes/title-block.html
+    include-in-header:
+      - _includes/fonts.html
+
+lang: en

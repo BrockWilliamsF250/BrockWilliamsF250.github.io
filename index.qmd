@@ -1,0 +1,74 @@
+---
+title: "Home"
+pagetitle: "E-Portfolio"
+description: "Brock Williams’s e-portfolio, featuring operations research, optimization, and the Chicago Cubs pitching project."
+css: styles.css
+---
+
+```{=html}
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Main navigation">
+  <div class="wrap bar-inner">
+    <a class="brand" href="index.html" aria-label="Brock Williams, home">BW<span class="brand-dot">.</span></a>
+    <div class="nav-links"><a href="index.html" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="resume.html">Resume</a></div>
+  </div>
+</nav>
+<header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Brock Williams · E-Portfolio</p>
+        <h1>Brock <br>Williams</h1>
+        <p class="role">Operations research &amp; analytics</p>
+        <p class="intro">I’m interested in how mathematical models turn complex decisions into practical plans. This portfolio features my team’s work on optimization, simulation, and planning for uncertainty.</p>
+        <div class="links"><a class="btn primary" href="projects.html">View my work <span aria-hidden="true">↘</span></a><a class="btn" href="mailto:bmw064@uark.edu">Email me</a><a class="btn" href="https://github.com/BrockWilliamsF250">GitHub</a></div>
+      </div>
+      <div class="identity" aria-hidden="true">
+        <div class="identity-top"><span>BW / 01</span><span>Portfolio</span></div>
+        <div class="monogram">BW<span>.</span></div>
+        <div class="identity-bottom"><span>Better decisions.<br>Built with data.</span><span class="crosshair">+</span></div>
+      </div>
+    </div>
+  </header>
+<main id="main">
+<section class="block" id="projects" aria-labelledby="projects-heading">
+      <div class="wrap">
+        <p class="eyebrow">Selected work / 01</p>
+        <h2 id="projects-heading">Featured project</h2>
+        <p class="lede">An operations research project about building a stronger team by planning for what might go wrong.</p>
+
+        <article class="project">
+          <div class="project-title">
+            <span class="project-number" aria-hidden="true">01</span>
+            <h3><a href="posts/cubs-pitching/index.html">Building an injury-proof Cubs pitching staff</a></h3>
+            <p class="meta">INEG 26103 · Intro to Operations Research<br>Fall 2026<br>Team project with Sam Brown</p>
+            <span class="status"><span aria-hidden="true"></span> Complete</span>
+          </div>
+          <div>
+            <p>Roster decisions often assume a healthy season. Our team built a two-stage stochastic integer program to select the Chicago Cubs’ 2027 pitching staff from the current roster and 53 free agents, then evaluated that roster across 200 simulated injury seasons.</p>
+            <div class="results" aria-label="Project at a glance">
+              <div><strong>200</strong><span>simulated seasons</span></div>
+              <div><strong>$127M</strong><span>pitching budget</span></div>
+              <div><strong>+0.92</strong><span>expected WAR*</span></div>
+            </div>
+            <p class="result-note">*Improvement over a roster selected assuming everyone stays healthy, evaluated under the same injury scenarios.</p>
+            <dl class="model">
+              <div><dt>Model</dt><dd>Choose pitchers within a budget, then assign innings to the players who are healthy in each scenario.</dd></div>
+              <div><dt>Finding</dt><dd>Rotation depth matters: a sixth starter adds about one expected win at the same budget.</dd></div>
+              <div><dt>Data</dt><dd>FanGraphs projections, contract predictions, and 162 historical injured-list stints.</dd></div>
+            </dl>
+            <ul class="tags" aria-label="Project tools and methods"><li>AMPL</li><li>CPLEX</li><li>Python</li><li>Stochastic programming</li><li>Monte Carlo simulation</li></ul>
+            <a class="project-link" href="posts/cubs-pitching/index.html">Explore the full project <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+<section class="block home-contact" aria-labelledby="more-heading"><div class="wrap"><p class="eyebrow">Tools, methods &amp; experience</p><h2 id="more-heading">Putting the model to work</h2><p class="lede">Explore the project’s methods, or learn more about the experience behind it.</p><div class="links"><a class="btn" href="resume.html">View resume <span aria-hidden="true">→</span></a><a class="btn" href="https://github.com/BrockWilliamsF250">GitHub profile <span aria-hidden="true">↗</span></a></div></div></section>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <div><a class="footer-name" href="index.html">Brock Williams</a><p>Operations research &amp; analytics · E-Portfolio</p></div>
+    <a class="back-top" href="mailto:bmw064@uark.edu">bmw064@uark.edu <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="wrap credit">Design inspired by <a href="https://sambrown1244.github.io/">Sam Brown’s portfolio</a>. Cubs project completed with Sam Brown.</div>
+</footer>
+```

@@ -1,0 +1,211 @@
+---
+title: "Building an injury-proof Cubs pitching staff"
+pagetitle: "Injury-Proof Cubs Pitching"
+author:
+  - Brock Williams
+  - Sam Brown
+description: "A two-stage stochastic integer program that selects the Chicago Cubs’ 2027 pitching staff and evaluates it across 200 injury seasons."
+categories: [Operations research, Stochastic programming, Simulation]
+css:
+  - ../../assets/cubs.css
+  - ../../assets/site-shell.css
+---
+
+```{=html}
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Main navigation">
+  <div class="wrap bar-inner">
+    <a class="brand" href="../../index.html" aria-label="Brock Williams, home">BW<span class="brand-dot">.</span></a>
+    <div class="nav-links"><a href="../../index.html">Home</a><a href="../../projects.html" aria-current="page">Projects</a><a href="../../resume.html">Resume</a></div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Operations research · Stochastic optimization</p>
+    <h1>Building an injury-proof Cubs pitching staff</h1>
+    <p class="sub">Every offseason, MLB teams spend millions on pitchers, and about 45% of pitchers land on the injured list. We built an optimization model that picks the Chicago Cubs' 2027 pitching staff while planning for injuries nobody can predict.</p>
+    <p class="byline">
+      <span><strong>Team:</strong> Brock Williams &amp; <a href="https://sambrown1244.github.io/" target="_blank" rel="noopener">Sam Brown</a></span>
+      <span><strong>Course:</strong> INEG 26103, Intro to Operations Research, Fall 2026</span>
+      <span><strong>Tools:</strong> AMPL, CPLEX, Python</span>
+    </p>
+    <div class="stats">
+      <div><div class="n">+0.92</div><div class="l">WAR per season from planning for injuries (about one win)</div></div>
+      <div><div class="n">200</div><div class="l">simulated injury seasons the roster has to survive</div></div>
+      <div><div class="n">53</div><div class="l">real free-agent pitchers with predicted contract prices</div></div>
+      <div><div class="n">~13,600</div><div class="l">decision variables in the integer program</div></div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+<section class="block" id="summary">
+  <div class="wrap">
+    <h2>Project summary &amp; skills</h2>
+    <p class="lede">A two-stage stochastic integer program, fed by an injury simulation built on three seasons of real injured-list data.</p>
+
+    <div class="two">
+      <dl class="facts">
+        <div><dt>The question</dt><dd>With a fixed pitching budget, which free agents should the Cubs sign and which current pitchers should they keep, so the staff produces the most value even after injuries?</dd></div>
+        <div><dt>The model</dt><dd>Stage 1 picks one roster in the offseason (yes/no for each pitcher). Stage 2 plays out 200 simulated seasons, each with different injuries, and assigns innings to whoever is healthy. Minor-league call-ups cover the rest. The objective is expected pitching WAR across all 200 seasons, subject to budget, roster size, a full rotation, left-handed relievers and existing contracts.</dd></div>
+        <div><dt>The data</dt><dd>2027 Steamer projections and 2024–26 stats from FanGraphs, MLB Trade Rumors contract predictions, 162 injured-list stints from 2024–26, and a budget estimated from league payroll history (about $127M).</dd></div>
+        <div><dt>IE concept</dt><dd>Decision-making under uncertainty: stochastic programming with sample average approximation, and the <em>value of the stochastic solution</em>, which measures what planning for uncertainty is worth compared to planning for the average case.</dd></div>
+      </dl>
+      <div>
+        <h3 style="margin-top:0">Methods and tools used</h3>
+        <ul class="skills">
+          <li><b>Mathematical modeling:</b> writing a two-stage stochastic MIP in general terms, with sets, parameters, decision variables and constraints.</li>
+          <li><b>AMPL &amp; CPLEX:</b> coding and solving the model in Google Colab, then sweeping the budget from $90M to $150M.</li>
+          <li><b>Monte Carlo simulation:</b> a Python script that turns injury history into 200 seasons of player availability.</li>
+          <li><b>Data collection &amp; cleaning:</b> combining FanGraphs, MLB Trade Rumors and injury logs into one workbook with documented sources.</li>
+          <li><b>Verification:</b> checking CPLEX against an independent solver (PuLP/HiGHS), and the simulation against league injury rates.</li>
+          <li><b>Communication:</b> an assertion-evidence presentation, a technical appendix and this page.</li>
+        </ul>
+        <ul class="tags"><li>AMPL</li><li>CPLEX</li><li>Python</li><li>NumPy</li><li>matplotlib</li><li>Excel</li><li>Google Colab</li><li>Git</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="block" id="process">
+  <div class="wrap">
+    <h2>Project development process</h2>
+    <p class="lede">The project changed topic once and changed shape several times before it worked.</p>
+
+    <ol class="steps">
+      <li><h4>The original idea: golf course resources</h4><p>We started with Scotsdale Golf Course in Bella Vista: minimize water and bunker sand while maximizing profit. The team measured the greens, fairways and bunkers from map data. The model worked, but the decisions weren't interesting: water was cheap enough that the best plan was to water everything, and the bunkers were too small for sand to matter. When our instructor questioned the decisions, we knew we needed a new problem.</p></li>
+      <li><h4>A new topic with real decisions: the Cubs</h4><p>An MLB offseason is full of yes/no decisions with real prices: sign this pitcher, keep that one. Our first version picked the most projected value under a budget.</p></li>
+      <li><h4>Realizing it was just a knapsack</h4><p>That first version was a textbook knapsack problem, and it assumed every pitcher stays healthy. In reality almost half of pitchers get hurt. That gap became the project: plan for injuries explicitly.</p></li>
+      <li><h4>Turning injuries into numbers</h4><p>We estimated each pitcher's injury probability from his own history blended with the league rate, drew injury lengths from real injured-list stints, and simulated 200 seasons. Each pitcher gets a healthy share of the season in each scenario.</p></li>
+      <li><h4>Solving, checking and extending</h4><p>We solved the model in AMPL/CPLEX, compared it to a plan that ignores injuries, swept the budget, and in our extension converted pitching WAR into projected win-loss records.</p></li>
+    </ol>
+
+    <h3>Roadblocks</h3>
+    <div class="road">
+      <div><h4>A projection source disappeared</h4><p>FanGraphs removed the ZiPS projections we'd started with, so we switched every pitcher to Steamer and kept a ZiPS snapshot for reference.</p></div>
+      <div><h4>A roster limit that was too tight</h4><p>Our first limit of 13 pitchers left over 400 innings to call-ups and almost no room to sign anyone. Teams really use about 20 pitchers a season, so we changed it.</p></div>
+      <div><h4>Colab kept losing our files</h4><p>Every runtime reset wiped uploaded files, so we learned to keep the model, run files and data together and re-upload or mount Google Drive.</p></div>
+      <div><h4>Trusting the solver output</h4><p>To be sure our AMPL code was right, we rebuilt the model with a different solver. Every number matched exactly.</p></div>
+    </div>
+
+    <h3>Expectations vs. results</h3>
+    <p>We expected the injury-aware model to chase durable stars. Instead it bought <strong>rotation depth</strong>: a sixth starter instead of extra relievers. We also didn't expect the simulation to say the Cubs' 2026 injury total was a roughly 1-in-200 season, which suggests injuries cluster in ways our model doesn't capture yet.</p>
+  </div>
+</section>
+
+
+<section class="block" id="highlights">
+  <div class="wrap">
+    <h2>Key features &amp; highlights</h2>
+    <p class="lede">The pieces of the project that carry the most weight, and why each one matters.</p>
+
+    <article class="hl">
+      <div>
+        <h3>The core of the model</h3>
+        <p>Two constraints do most of the work. A pitcher can only throw innings if we signed him <em>and</em> he's healthy in that scenario. Whatever innings our pitchers can't cover go to call-ups, who are worth zero WAR.</p>
+        <p class="why"><b>Why it matters:</b> linking a stage 1 roster decision to stage 2 innings in every scenario is what turns a knapsack into a stochastic program.</p>
+      </div>
+      <figure>
+<pre><code><span class="c"># one roster, evaluated across 200 injury scenarios</span>
+<span class="k">maximize</span> ExpectedWAR:
+  sum {s in S} pi[s] * ( sum {i in T} v[i] * y[i,s]
+                       + sum {j in P} v[j] * w[j,s] );
+
+<span class="c"># a starter pitches only if signed AND healthy</span>
+<span class="k">subject to</span> StarterAvail {i in T, s in S}:
+  y[i,s] &lt;= M[i] * a[i,s] * x[i];
+
+<span class="c"># call-ups (rS) cover whatever the rotation can't</span>
+<span class="k">subject to</span> RotationInnings {s in S}:
+  sum {i in T} y[i,s] + rS[s] = NS;</code></pre>
+        <figcaption>From <code>cubs.mod</code>. x = sign/keep (binary), y = innings, a = healthy share of the season.</figcaption>
+      </figure>
+    </article>
+
+    <article class="hl">
+      <div>
+        <h3>An injury simulation grounded in real data</h3>
+        <p>Each pitcher's injury chance blends his last three seasons with the league rate of 44.5%, so one bad year doesn't define him. Injury lengths are drawn from 162 real injured-list stints.</p>
+        <p class="why"><b>Why it matters:</b> the model is only as believable as its scenarios. The simulation also gave us our most surprising finding: the Cubs lost 1,444 IL days in 2026, more than double a typical simulated season.</p>
+      </div>
+      <figure>
+        <div class="viz" id="viz-il" role="img" aria-label="Histogram of total injured-list days for current Cubs pitchers across 200 simulated seasons, centered near 700 days, with the actual 2026 total of 1,444 days at the far right tail."></div>
+        <figcaption>Total IL days per simulated season for current Cubs pitchers. A typical season costs about 700 days; 2026's 1,444 was reached in 0.5% of seasons.</figcaption>
+      </figure>
+    </article>
+
+    <article class="hl">
+      <div>
+        <h3>Planning for injuries is worth about one win</h3>
+        <p>We compared our roster to one chosen as if everyone stays healthy. Under the same simulated injuries, ours averages <strong>18.41 WAR</strong> to the healthy plan's <strong>17.49</strong>. That difference, the value of the stochastic solution, is 0.92 WAR at the same budget.</p>
+        <p class="why"><b>Why it matters:</b> it puts a number on the idea of "depth." The healthy plan leans on relievers and leaves 23 rotation innings to call-ups; ours leaves just 4.</p>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <tr><th></th><th>Injury-aware roster</th><th>Everyone-healthy roster</th></tr>
+          <tr><td>Free-agent starters</td><td>Skubal, Griffin, Flaherty, Woodruff</td><td>Skubal, Woodruff, Pivetta</td></tr>
+          <tr><td>Free-agent relievers</td><td>Morejón, Chapman</td><td>Morejón, Chapman, Romero, Harvey</td></tr>
+          <tr><td>Expected WAR under injuries</td><td class="num"><strong>18.41</strong></td><td class="num">17.49</td></tr>
+          <tr><td>Call-up innings (rotation / bullpen)</td><td class="num">4 / 157</td><td class="num">23 / 72</td></tr>
+        </table>
+        <p class="note" style="margin-top:.6rem">Both plans keep Steele, Garrett, Ben Brown and Palencia. Budget ≈ $127M.</p>
+      </div>
+    </article>
+
+    <article class="hl">
+      <div>
+        <h3>What another $10 million buys</h3>
+        <p>We re-solved the model at budgets from $90M to $150M. Expected WAR climbs from 16.29 to 19.58, with each extra $10M worth about 0.4 to 0.7 WAR.</p>
+        <p class="why"><b>Why it matters:</b> a front office doesn't have one fixed budget. The sweep shows the trade-off between spending and value, so the decision-maker can choose the point they're comfortable with.</p>
+      </div>
+      <figure>
+        <div class="viz" id="viz-budget" role="img" aria-label="Line chart of expected pitching WAR against budget from $90M to $150M, rising from 16.29 to 19.58 WAR; our $127M plan sits at 18.41."></div>
+        <figcaption>Optimal expected WAR at each budget, re-solved in CPLEX. Hover a point for details.</figcaption>
+      </figure>
+    </article>
+
+    <article class="hl">
+      <div>
+        <h3>Extension: from WAR to a win-loss record</h3>
+        <p>We converted pitching WAR into wins (replacement-level team + the 2026 offense + pitching WAR), which predicts 91 wins for the real 2026 Cubs, close to their actual 89. Then we projected both rosters in three seasons: no injuries, the median season, and the worst of 200.</p>
+        <p class="why"><b>Why it matters:</b> it shows the plan works like insurance. With no injuries the healthy roster is half a win better, but in the median and worst seasons ours is about a win better, and its record varies less.</p>
+      </div>
+      <figure>
+        <div class="viz" id="viz-records" role="img" aria-label="Projected 2027 wins for both rosters versus the Cubs' actual 89 wins in 2026. Injury-aware roster: 106 with no injuries, 104 in the median season, 97 in the worst of 200. Everyone-healthy roster: 107, 103 and 96."></div>
+        <figcaption>Projected 2027 records for both rosters vs. the actual 2026 Cubs. Optimistic, since it assumes the 2026 offense repeats.</figcaption>
+      </figure>
+    </article>
+
+    <article class="hl">
+      <div>
+        <h3>Honest about the limits</h3>
+        <p>Injuries in our simulation are independent, fWAR undervalues high-leverage relievers, we model one season (no contract length or aging), and every free agent signs at his predicted price.</p>
+        <p class="why"><b>Why it matters:</b> these assumptions make the absolute numbers optimistic, but both rosters face the same ones, so the comparison between them holds. Modeling clustered injuries is the natural next step.</p>
+      </div>
+      <div>
+        <p class="note" style="margin-top:0"><strong style="color:var(--ink)">How we used AI.</strong> We used Claude as a research and modeling partner: it pointed out that our first idea was a knapsack, helped gather data, and drafted the simulation and AMPL code. We verified everything independently, and our full AI-use documentation is in the project appendix.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+
+
+</main>
+
+<div class="project-return wrap"><a class="btn" href="../../projects.html">← Back to projects</a></div>
+<footer>
+  <div class="wrap footer-inner">
+    <div><a class="footer-name" href="../../index.html">Brock Williams</a><p>Operations research &amp; analytics · E-Portfolio</p></div>
+    <a class="back-top" href="mailto:bmw064@uark.edu">bmw064@uark.edu <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="wrap credit">Project description and charts adapted from the <a href="https://sambrown1244.github.io/cubs-pitching.html">original team project page</a>. Cubs project completed with Sam Brown.</div>
+</footer>
+
+<script src="../../assets/cubs-charts.js"></script>
+```

@@ -1,0 +1,38 @@
+---
+title: "Projects"
+pagetitle: "Projects"
+description: "Brock Williams’s operations research project portfolio."
+css: styles.css
+listing:
+  id: project-list
+  contents: posts
+  template: _includes/project-list.ejs.md
+  sort-ui: false
+  filter-ui: false
+---
+
+```{=html}
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Main navigation">
+  <div class="wrap bar-inner">
+    <a class="brand" href="index.html" aria-label="Brock Williams, home">BW<span class="brand-dot">.</span></a>
+    <div class="nav-links"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="resume.html">Resume</a></div>
+  </div>
+</nav>
+<header class="page-hero"><div class="wrap"><p class="eyebrow">Selected work / 01</p><h1>Projects</h1><p class="lede">An operations research project about building a stronger team by planning for what might go wrong.</p></div></header>
+<main id="main"><section class="block project-listing" aria-label="Project portfolio"><div class="wrap">
+```
+
+::: {#project-list}
+:::
+
+```{=html}
+</div></section></main>
+<footer>
+  <div class="wrap footer-inner">
+    <div><a class="footer-name" href="index.html">Brock Williams</a><p>Operations research &amp; analytics · E-Portfolio</p></div>
+    <a class="back-top" href="mailto:bmw064@uark.edu">bmw064@uark.edu <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="wrap credit">Design inspired by <a href="https://sambrown1244.github.io/">Sam Brown’s portfolio</a>. Cubs project completed with Sam Brown.</div>
+</footer>
+```
