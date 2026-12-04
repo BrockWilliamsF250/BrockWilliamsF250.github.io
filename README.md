@@ -12,9 +12,10 @@ A Quarto website for Brock Williams, styled after [Sam Brown’s portfolio](http
 - `assets/facility.js`: Concept selector, source-backed comparison values, and floor allocations.
 - `assets/facility/`: Optimized heatmaps and original-resolution PNGs.
 - `assets/cubs-charts.js`: Original project chart code and datasets.
+- `assets/brock-williams-profile.png`: Brock's supplied profile photo, displayed on the homepage.
 - `docs/`: Rendered website committed for GitHub Pages.
 
-The site includes only confirmed information. A degree, graduation date, employment history, portrait, and downloadable résumé can be added when Brock supplies them.
+The site includes only confirmed information and Brock's supplied profile photo. A degree, graduation date, employment history, and downloadable résumé can be added when Brock supplies them.
 
 ## Build and preview
 
