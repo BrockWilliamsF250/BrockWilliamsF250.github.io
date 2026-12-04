@@ -46,9 +46,9 @@ css: styles.css
   <div>
     <figure class="project-preview">
       <a href="posts/facility-layout/index.html" aria-label="Explore the facility layout and heatmap project"><img src="assets/facility/layout-b.webp" alt="Alternative B facility layout showing departmental blocks, directional movement routes, and a relative traffic-conflict heatmap." loading="lazy" width="2800" height="1740"></a>
-      <figcaption>My route and heatmap analysis makes proposed movement patterns and potential conflict areas visible.</figcaption>
+      <figcaption>Route and heatmap analysis makes proposed movement patterns and potential conflict areas visible.</figcaption>
     </figure>
-    <p>For an electronics recovery facility, our team compared three layout concepts inside an existing building footprint. My contribution focused on route and heatmap analysis to help evaluate material flow, traffic interactions, and flexibility.</p>
+    <p>For an electronics recovery facility, our team compared three layout concepts inside an existing building footprint. Route and heatmap analysis helped evaluate material flow, traffic interactions, and flexibility.</p>
     <div class="results" aria-label="Facility project at a glance">
       <div><strong>134,400</strong><span>square-foot facility</span></div>
       <div><strong>3</strong><span>layout alternatives</span></div>
