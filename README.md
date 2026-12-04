@@ -1,13 +1,16 @@
 # Brock Williams — E-Portfolio
 
-A Quarto website for Brock Williams, styled after [Sam Brown’s portfolio](https://sambrown1244.github.io/). The only featured project is the Chicago Cubs pitching optimization project completed with Sam Brown.
+A Quarto website for Brock Williams, styled after [Sam Brown’s portfolio](https://sambrown1244.github.io/). It features facility layout and heatmap analysis for the RenewIT Recovery Center scenario, plus the Chicago Cubs pitching optimization project completed with Sam Brown.
 
 ## Pages
 
-- `index.qmd`: Home and featured project.
-- `projects.qmd`: Projects, generated from the single Cubs post with a custom listing template.
+- `index.qmd`: Home and both featured projects.
+- `projects.qmd`: Projects, generated from both posts with a custom listing template.
 - `resume.qmd`: Confirmed contact information, course project experience, and project methods.
-- `posts/cubs-pitching/index.qmd`: Complete Cubs case study with interactive charts.
+- `posts/cubs-pitching/index.qmd`: Complete Cubs case study, interactive charts, and personal reflection.
+- `posts/facility-layout/index.qmd`: Facility layout case study and interactive comparison of the three revised heatmaps.
+- `assets/facility.js`: Concept selector, source-backed comparison values, and floor allocations.
+- `assets/facility/`: Optimized heatmaps and original-resolution PNGs.
 - `assets/cubs-charts.js`: Original project chart code and datasets.
 - `docs/`: Rendered website committed for GitHub Pages.
 
@@ -46,4 +49,4 @@ The empty `.nojekyll` file disables extra Jekyll processing. Re-render and push 
 - Cubs project teammate: Sam Brown
 - Project description, results, and chart data: [original shared project page](https://sambrown1244.github.io/cubs-pitching.html)
 
-The chart data and team results are reproduced from the shared project; this portfolio does not add claims about individual contribution or re-run the underlying optimization model.
+The Cubs chart data and team results are reproduced from the shared project. The facility case study uses the revised layout report and workbook, with the team’s final briefing supplying the recommendation context. Facility travel results are calculated centroid load-distance comparisons; heatmaps are relative planning screens. Neither case study claims realized operating or construction outcomes.

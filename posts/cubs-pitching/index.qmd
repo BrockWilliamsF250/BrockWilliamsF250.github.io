@@ -196,12 +196,24 @@ css:
 
 
 
+<section class="block" id="reflection" aria-labelledby="reflection-heading">
+  <div class="wrap">
+    <h2 id="reflection-heading">Reflection</h2>
+    <p class="lede">What I took away from the project.</p>
+    <div class="reflection-copy narrow">
+      <p>The biggest thing I took from this project was that getting a model to run is only part of the job. We started with a fairly simple roster selection problem, but the more useful question was what that roster would look like after injuries. That change made the project feel much closer to a real decision.</p>
+      <p>The result that stood out to me was the value of a sixth starter. I would have expected the model to focus mostly on the biggest names or the strongest projected statistics. Instead, planning for injuries made depth worth about one extra win at the same budget. It was a good example of how a model can challenge an assumption.</p>
+      <p>I also learned to be more careful about what the output actually means. Comparing the solver results and checking the injury scenarios helped build confidence in the model, but the assumptions still matter. Independent injuries, fixed contract prices, and a single season keep the comparison manageable while leaving room for a better model.</p>
+      <p>I can see the same idea applying to staffing, equipment availability, or project schedules. A useful plan needs to account for the resources that may actually be available and still hold up when something changes.</p>
+    </div>
+  </div>
+</section>
 </main>
 
 <div class="project-return wrap"><a class="btn" href="../../projects.html">← Back to projects</a></div>
 <footer>
   <div class="wrap footer-inner">
-    <div><a class="footer-name" href="../../index.html">Brock Williams</a><p>Operations research &amp; analytics · E-Portfolio</p></div>
+    <div><a class="footer-name" href="../../index.html">Brock Williams</a><p>Facility planning &amp; operations analysis · E-Portfolio</p></div>
     <a class="back-top" href="mailto:bmw064@uark.edu">bmw064@uark.edu <span aria-hidden="true">↗</span></a>
   </div>
   <div class="wrap credit">Project description and charts adapted from the <a href="https://sambrown1244.github.io/cubs-pitching.html">original team project page</a>. Cubs project completed with Sam Brown.</div>

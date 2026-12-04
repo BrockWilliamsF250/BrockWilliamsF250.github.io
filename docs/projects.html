@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Brock Williams’s operations research project portfolio.">
+<meta name="description" content="Brock Williams’s project portfolio in facility layout, material flow, heatmap analysis, and operations research.">
 
 <title>Projects – Brock Williams</title>
 <style>
@@ -45,9 +45,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-project','listing-website','listing-format','listing-lang','listing-language','listing-title','listing-pagetitle','listing-author','listing-description','listing-categories','listing-css','listing-path','listing-outputHref','listing-filename','listing-file-modified','listing-reading-time','listing-word-count',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      valueNames: ['listing-project','listing-website','listing-format','listing-lang','listing-language','listing-title','listing-pagetitle','listing-author','listing-description','listing-categories','listing-css','listing-path','listing-outputHref','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-order',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-project","listing-website","listing-format","listing-lang","listing-language","listing-title","listing-pagetitle","listing-author","listing-description","listing-categories","listing-css","listing-path","listing-outputHref","listing-filename","listing-file-modified","listing-reading-time","listing-word-count"],
+      searchColumns: ["listing-project","listing-website","listing-format","listing-lang","listing-language","listing-title","listing-pagetitle","listing-author","listing-description","listing-categories","listing-css","listing-path","listing-outputHref","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-order"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -86,13 +86,37 @@ ul.task-list li input[type="checkbox"] {
     <div class="nav-links"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="resume.html">Resume</a></div>
   </div>
 </nav>
-<header class="page-hero"><div class="wrap"><p class="eyebrow">Selected work / 01</p><h1>Projects</h1><p class="lede">An operations research project about building a stronger team by planning for what might go wrong.</p></div></header>
+<header class="page-hero"><div class="wrap"><p class="eyebrow">Selected work / 02</p><h1>Projects</h1><p class="lede">From material moving through a facility to a roster facing an uncertain season: using data, visual analysis, and optimization to make practical decisions.</p></div></header>
 <main id="main"><header id="title-block-header" class="quarto-title-block"></header><section class="block project-listing" aria-label="Project portfolio"><div class="wrap">
 <div id="listing-project-list" class="quarto-listing quarto-listing-container-custom">
 
+<article class="project project-facility">
+  <div class="project-title">
+    <span class="project-number" aria-hidden="true">01</span>
+    <h2><a href="./posts/facility-layout/index.html">Facility layout and material flow</a></h2>
+    <p class="meta">Facility Logistics · Fall 2026<br>RenewIT Recovery Center<br>Team design project</p>
+    <span class="status"><span aria-hidden="true"></span> Complete</span>
+  </div>
+  <div>
+    <figure class="project-preview">
+      <a href="./posts/facility-layout/index.html" aria-label="Explore the facility layout and heatmap project"><img src="assets/facility/layout-b.webp" alt="Alternative B facility layout showing departmental blocks, directional movement routes, and a relative traffic-conflict heatmap." loading="lazy" width="2800" height="1740"></a>
+      <figcaption>My route and heatmap analysis makes proposed movement patterns and potential conflict areas visible.</figcaption>
+    </figure>
+    <p>For an electronics recovery facility, our team compared three layout concepts inside an existing building footprint. My contribution focused on route and heatmap analysis to help evaluate material flow, traffic interactions, and flexibility.</p>
+    <div class="results" aria-label="Facility project at a glance">
+      <div><strong>134,400</strong><span>square-foot facility</span></div>
+      <div><strong>3</strong><span>layout alternatives</span></div>
+      <div><strong>−20.3%</strong><span>equipment load-distance*</span></div>
+    </div>
+    <p class="result-note">*Calculated reduction for proposed Alternative B against the common original layout baseline. Conceptual design results, not measured operating improvements.</p>
+    <ul class="tags" aria-label="Facility project methods"><li>Facility layout</li><li>Heatmaps</li><li>From-to analysis</li><li>Load-distance analysis</li><li>Excel</li></ul>
+    <a class="project-link" href="./posts/facility-layout/index.html">Explore the facility study <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+
 <article class="project">
           <div class="project-title">
-            <span class="project-number" aria-hidden="true">01</span>
+            <span class="project-number" aria-hidden="true">02</span>
             <h2><a href="./posts/cubs-pitching/index.html">Building an injury-proof Cubs pitching staff</a></h2>
             <p class="meta">INEG 26103 · Intro to Operations Research<br>Fall 2026<br>Team project with Sam Brown</p>
             <span class="status"><span aria-hidden="true"></span> Complete</span>
@@ -120,7 +144,7 @@ ul.task-list li input[type="checkbox"] {
 </div></section></main>
 <footer>
   <div class="wrap footer-inner">
-    <div><a class="footer-name" href="index.html">Brock Williams</a><p>Operations research &amp; analytics · E-Portfolio</p></div>
+    <div><a class="footer-name" href="index.html">Brock Williams</a><p>Facility planning &amp; operations analysis · E-Portfolio</p></div>
     <a class="back-top" href="mailto:bmw064@uark.edu">bmw064@uark.edu <span aria-hidden="true">↗</span></a>
   </div>
   <div class="wrap credit">Design inspired by <a href="https://sambrown1244.github.io/">Sam Brown’s portfolio</a>. Cubs project completed with Sam Brown.</div>

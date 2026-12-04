@@ -1,8 +1,34 @@
 ```{=html}
-<% for (const item of items) { %>
+<% const orderedItems = [...items].sort((a,b) => Number(!String(a.path).includes('facility-layout')) - Number(!String(b.path).includes('facility-layout'))); %>
+<% for (const item of orderedItems) { %>
+<% if (String(item.path).includes('facility-layout')) { %>
+<article class="project project-facility">
+  <div class="project-title">
+    <span class="project-number" aria-hidden="true">01</span>
+    <h2><a href="<%- item.path %>">Facility layout and material flow</a></h2>
+    <p class="meta">Facility Logistics · Fall 2026<br>RenewIT Recovery Center<br>Team design project</p>
+    <span class="status"><span aria-hidden="true"></span> Complete</span>
+  </div>
+  <div>
+    <figure class="project-preview">
+      <a href="<%- item.path %>" aria-label="Explore the facility layout and heatmap project"><img src="assets/facility/layout-b.webp" alt="Alternative B facility layout showing departmental blocks, directional movement routes, and a relative traffic-conflict heatmap." loading="lazy" width="2800" height="1740"></a>
+      <figcaption>My route and heatmap analysis makes proposed movement patterns and potential conflict areas visible.</figcaption>
+    </figure>
+    <p>For an electronics recovery facility, our team compared three layout concepts inside an existing building footprint. My contribution focused on route and heatmap analysis to help evaluate material flow, traffic interactions, and flexibility.</p>
+    <div class="results" aria-label="Facility project at a glance">
+      <div><strong>134,400</strong><span>square-foot facility</span></div>
+      <div><strong>3</strong><span>layout alternatives</span></div>
+      <div><strong>−20.3%</strong><span>equipment load-distance*</span></div>
+    </div>
+    <p class="result-note">*Calculated reduction for proposed Alternative B against the common original layout baseline. Conceptual design results, not measured operating improvements.</p>
+    <ul class="tags" aria-label="Facility project methods"><li>Facility layout</li><li>Heatmaps</li><li>From-to analysis</li><li>Load-distance analysis</li><li>Excel</li></ul>
+    <a class="project-link" href="<%- item.path %>">Explore the facility study <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<% } else if (String(item.path).includes('cubs-pitching')) { %>
 <article class="project">
           <div class="project-title">
-            <span class="project-number" aria-hidden="true">01</span>
+            <span class="project-number" aria-hidden="true">02</span>
             <h2><a href="<%- item.path %>">Building an injury-proof Cubs pitching staff</a></h2>
             <p class="meta">INEG 26103 · Intro to Operations Research<br>Fall 2026<br>Team project with Sam Brown</p>
             <span class="status"><span aria-hidden="true"></span> Complete</span>
@@ -24,5 +50,6 @@
             <a class="project-link" href="<%- item.path %>">Explore the full project <span aria-hidden="true">→</span></a>
           </div>
         </article>
+<% } %>
 <% } %>
 ```

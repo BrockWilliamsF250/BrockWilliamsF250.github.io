@@ -13,12 +13,30 @@ css: styles.css
     <div class="nav-links"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="resume.html" aria-current="page">Resume</a></div>
   </div>
 </nav>
-<header class="page-hero"><div class="wrap"><p class="eyebrow">Experience &amp; skills</p><h1>Resume</h1><p class="role">Brock Williams</p><p class="lede">Project experience in operations research, optimization, and simulation.</p><div class="links"><a class="btn primary" href="mailto:bmw064@uark.edu">bmw064@uark.edu</a><a class="btn" href="https://github.com/BrockWilliamsF250">GitHub profile <span aria-hidden="true">↗</span></a></div></div></header>
+<header class="page-hero"><div class="wrap"><p class="eyebrow">Experience &amp; skills</p><h1>Resume</h1><p class="role">Brock Williams</p><p class="lede">Project experience in facility planning, material flow, optimization, and simulation.</p><div class="links"><a class="btn primary" href="mailto:bmw064@uark.edu">bmw064@uark.edu</a><a class="btn" href="https://github.com/BrockWilliamsF250">GitHub profile <span aria-hidden="true">↗</span></a></div></div></header>
 <main id="main"><section class="block" id="experience" aria-labelledby="experience-heading">
       <div class="wrap">
         <p class="eyebrow">Course project &amp; methods</p>
         <h2 id="experience-heading">Project experience</h2>
-        <p class="lede">The methods and tools behind the Cubs team project.</p>
+        <p class="lede">Academic design and analytical work, with a focus on making complex decisions easier to evaluate.</p>
+        <div class="experience-grid">
+          <div>
+            <h3 class="section-label">Facility layout &amp; material flow</h3>
+            <div class="experience-item">
+              <span class="meta">Fall 2026 · Team design project</span>
+              <h4>RenewIT Recovery Center</h4>
+              <p>Facility Logistics</p>
+              <p>134,400 ft² · 13 departments · 3 alternatives</p>
+              <a class="project-link" href="posts/facility-layout/index.html">View facility case study <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <dl class="skills">
+            <div><dt>My contribution</dt><dd>Route and heatmap analysis to visualize travel demand, potential traffic interactions, and the tradeoffs between layout alternatives.</dd></div>
+            <div><dt>Methods &amp; tools</dt><dd>Excel, from-to flow analysis, centroid load-distance evaluation, departmental adjacencies, and route-based visual analysis.</dd></div>
+            <div><dt>Design evaluation</dt><dd>Compared concepts within a fixed building footprint. Proposed Alternative B reduced calculated equipment load-distance by 20.3% against the original layout baseline.</dd></div>
+          </dl>
+        </div>
+        <div class="experience-separator" aria-hidden="true"></div>
         <div class="experience-grid">
           <div>
             <h3 class="section-label">Operations research</h3>
@@ -36,10 +54,10 @@ css: styles.css
           </dl>
         </div>
       </div>
-    </section><section class="block" aria-labelledby="resume-project-heading"><div class="wrap"><h2 id="resume-project-heading">See the work</h2><p class="lede">The full Cubs project explains the model, the data, and the results.</p><a class="btn" href="posts/cubs-pitching/index.html">Read the Cubs project <span aria-hidden="true">→</span></a></div></section></main>
+    </section><section class="block" aria-labelledby="resume-project-heading"><div class="wrap"><h2 id="resume-project-heading">See the work</h2><p class="lede">Explore both case studies for the analysis, visual evidence, and reasoning behind the recommendations.</p><div class="links"><a class="btn primary" href="posts/facility-layout/index.html">Facility layout project <span aria-hidden="true">→</span></a><a class="btn" href="posts/cubs-pitching/index.html">Cubs project <span aria-hidden="true">→</span></a></div></div></section></main>
 <footer>
   <div class="wrap footer-inner">
-    <div><a class="footer-name" href="index.html">Brock Williams</a><p>Operations research &amp; analytics · E-Portfolio</p></div>
+    <div><a class="footer-name" href="index.html">Brock Williams</a><p>Facility planning &amp; operations analysis · E-Portfolio</p></div>
     <a class="back-top" href="mailto:bmw064@uark.edu">bmw064@uark.edu <span aria-hidden="true">↗</span></a>
   </div>
   <div class="wrap credit">Design inspired by <a href="https://sambrown1244.github.io/">Sam Brown’s portfolio</a>. Cubs project completed with Sam Brown.</div>
