@@ -2,7 +2,9 @@
 title: "Resume"
 pagetitle: "Resume"
 description: "Brock Williams’s education, construction and fabrication experience, engineering projects, technical skills, and training."
-css: styles.css
+css:
+  - styles.css
+  - resume.css
 ---
 
 ```{=html}
