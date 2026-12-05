@@ -1,7 +1,7 @@
 ---
 title: "Resume"
 pagetitle: "Resume"
-description: "Brock Williams’s industrial engineering and operations analytics background, project experience, methods, and contact information."
+description: "Brock Williams’s education, construction and fabrication experience, engineering projects, technical skills, and training."
 css: styles.css
 ---
 
@@ -13,12 +13,68 @@ css: styles.css
     <div class="nav-links"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="resume.html" aria-current="page">Resume</a></div>
   </div>
 </nav>
-<header class="page-hero"><div class="wrap"><p class="eyebrow">Experience &amp; skills</p><h1>Resume</h1><p class="role">Brock Williams</p><p class="lede">Industrial engineering and operations analytics, supported by three years of mechanical engineering studies and projects in facility design and optimization.</p><div class="links"><a class="btn primary" href="mailto:bmw064@uark.edu">bmw064@uark.edu</a><a class="btn" href="https://github.com/BrockWilliamsF250">GitHub profile <span aria-hidden="true">↗</span></a></div></div></header>
-<main id="main"><section class="block" id="experience" aria-labelledby="experience-heading">
+<header class="page-hero"><div class="wrap"><p class="eyebrow">Experience &amp; qualifications</p><h1>Resume</h1><p class="role">Brock Williams</p><p class="lede">Industrial engineering and operations analytics student with experience in custom fabrication, construction support, and automotive repair. My coursework and personal projects connect data analysis, CAD, and mechanical problem-solving.</p><nav class="resume-section-nav" aria-label="Resume sections"><a href="#education">Education</a><a href="#experience">Work experience</a><a href="#skills">Skills &amp; training</a><a href="#projects">Selected projects</a></nav></div></header>
+<main id="main">
+  <section class="block" id="education" aria-labelledby="education-heading">
+    <div class="wrap">
+      <p class="eyebrow">Academic foundation</p>
+      <h2 id="education-heading">Education</h2>
+      <p class="lede">Industrial engineering studies supported by mechanical engineering coursework and automotive training.</p>
+      <div class="resume-education-grid">
+        <article class="resume-education-card">
+          <h3>University of Arkansas</h3>
+          <p class="resume-role">Industrial Engineering &amp; Operations Analytics</p>
+          <p class="meta">January 2026–present<br>Expected graduation: May 2028</p>
+          <p>Prior studies in Mechanical Engineering, August 2023–December 2025.</p>
+        </article>
+        <article class="resume-education-card">
+          <h3>Northwest Technical Institute</h3>
+          <p class="resume-role">Automotive Technology</p>
+          <p class="meta">August 2022–May 2023</p>
+          <p>Technical training that supports my work in vehicle repair, restoration, and mechanical systems.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="experience" aria-labelledby="work-heading">
+    <div class="wrap">
+      <p class="eyebrow">Hands-on experience</p>
+      <h2 id="work-heading">Work experience</h2>
+      <p class="lede">Experience taking fabrication work from design to completion and supporting construction and automotive shop operations.</p>
+      <div class="resume-work-list">
+        <article class="resume-job">
+          <div><h3>Smoky Fab</h3><p class="resume-role">Owner, custom fabrication</p><p class="meta">April 2024–present</p></div>
+          <ul><li>Manage custom fabrication projects from design through completion.</li><li>Coordinate customer requirements throughout the work.</li></ul>
+        </article>
+        <article class="resume-job">
+          <div><h3>Quality Collision Repair</h3><p class="resume-role">Vehicle preparation and shop support</p><p class="meta">June 2022–present</p></div>
+          <ul><li>Prepare vehicles for refinishing through disassembly, sanding, and detailing.</li><li>Support shop efficiency and marketing.</li></ul>
+        </article>
+        <article class="resume-job">
+          <div><h3>Williams Construction</h3><p class="resume-role">Construction Assistant</p><p class="meta">July 2015–present</p></div>
+          <ul><li>Support log cabin construction, including roofing and concrete work.</li><li>Use calculations and power tools to carry out construction tasks.</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="skills" aria-labelledby="skills-heading">
+    <div class="wrap">
+      <p class="eyebrow">Tools &amp; capabilities</p>
+      <h2 id="skills-heading">Technical skills &amp; training</h2>
+      <p class="lede">Analytical, design, and mechanical skills developed through coursework, projects, and hands-on work.</p>
+      <div class="resume-skill-grid">
+        <section class="resume-skill-group" aria-labelledby="analysis-skills"><h3 id="analysis-skills">Engineering &amp; analysis</h3><p>Facility layout, material flow, from-to and load-distance analysis, quantitative analysis, and process improvement.</p></section>
+        <section class="resume-skill-group" aria-labelledby="design-skills"><h3 id="design-skills">CAD &amp; software</h3><p>Microsoft Excel, SOLIDWORKS, Fusion 360, CAD modeling, and data visualization.</p></section>
+        <section class="resume-skill-group" aria-labelledby="mechanical-skills"><h3 id="mechanical-skills">Fabrication &amp; mechanical work</h3><p>SMAW, MIG, and TIG welding; vehicle restoration and repair.</p></section>
+        <section class="resume-skill-group" aria-labelledby="credentials-heading"><h3 id="credentials-heading">Credentials &amp; training</h3><ul><li>SOLIDWORKS CSWA</li><li>Eight ASE certifications earned</li><li>OSHA 10 training</li></ul></section>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="projects" aria-labelledby="experience-heading">
       <div class="wrap">
-        <p class="eyebrow">Course project &amp; methods</p>
-        <h2 id="experience-heading">Project experience</h2>
-        <p class="lede">Academic design and analytical work, with a focus on making complex decisions easier to evaluate.</p>
+        <p class="eyebrow">Analysis, design &amp; mechanical work</p>
+        <h2 id="experience-heading">Selected projects</h2>
+        <p class="lede">Examples of applying engineering analysis and practical skills to facility design, resource decisions, and restoration.</p>
         <div class="experience-grid">
           <div>
             <h3 class="section-label">Facility layout &amp; material flow</h3>
@@ -55,12 +111,17 @@ css: styles.css
             <div><dt>Project toolkit</dt><dd>AMPL, CPLEX, Python, NumPy, Matplotlib, Excel, and Google Colab.</dd></div>
           </dl>
         </div>
+        <div class="experience-separator" aria-hidden="true"></div>
+        <div class="experience-grid">
+          <div><h3 class="section-label">Mechanical design &amp; restoration</h3><div class="experience-item"><span class="meta">Personal project</span><h4>1971 Ford F-250 restoration</h4></div></div>
+          <dl class="skills"><div><dt>Completed work</dt><dd>Completed a frame-off restoration and custom modifications involving CAD modeling, fabrication, engine assembly and tuning, custom suspension, and automotive paint.</dd></div></dl>
+        </div>
       </div>
-    </section><section class="block" aria-labelledby="resume-project-heading"><div class="wrap"><h2 id="resume-project-heading">See the work</h2><p class="lede">Explore both case studies for the analysis, visual evidence, and reasoning behind the recommendations.</p><div class="links"><a class="btn primary" href="posts/facility-layout/index.html">Facility layout project <span aria-hidden="true">→</span></a><a class="btn" href="posts/cubs-pitching/index.html">Cubs project <span aria-hidden="true">→</span></a></div></div></section></main>
+    </section><section class="block" aria-labelledby="resume-project-heading"><div class="wrap"><h2 id="resume-project-heading">Explore the case studies</h2><p class="lede">See the analysis, visual evidence, and reasoning behind the facility and optimization projects.</p><div class="links"><a class="btn primary" href="posts/facility-layout/index.html">Facility layout project <span aria-hidden="true">→</span></a><a class="btn" href="posts/cubs-pitching/index.html">Cubs project <span aria-hidden="true">→</span></a></div></div></section></main>
 <footer>
   <div class="wrap footer-inner">
     <div><a class="footer-name" href="index.html">Brock Williams</a><p>Industrial Engineering &amp; Operations Analytics · E-Portfolio</p></div>
-    <a class="back-top" href="mailto:bmw064@uark.edu">bmw064@uark.edu <span aria-hidden="true">↗</span></a>
+    <a class="back-top" href="projects.html">Explore my projects <span aria-hidden="true">↗</span></a>
   </div>
   <div class="wrap credit">Design inspired by <a href="https://sambrown1244.github.io/">Sam Brown’s portfolio</a>. Cubs project completed with Sam Brown.</div>
 </footer>
