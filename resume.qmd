@@ -1,7 +1,7 @@
 ---
 title: "Resume"
 pagetitle: "Resume"
-description: "Brock Williams’s project experience, methods, and contact information."
+description: "Brock Williams’s industrial engineering and operations analytics background, project experience, methods, and contact information."
 css: styles.css
 ---
 
@@ -13,7 +13,7 @@ css: styles.css
     <div class="nav-links"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="resume.html" aria-current="page">Resume</a></div>
   </div>
 </nav>
-<header class="page-hero"><div class="wrap"><p class="eyebrow">Experience &amp; skills</p><h1>Resume</h1><p class="role">Brock Williams</p><p class="lede">Project experience in facility planning, material flow, optimization, and simulation.</p><div class="links"><a class="btn primary" href="mailto:bmw064@uark.edu">bmw064@uark.edu</a><a class="btn" href="https://github.com/BrockWilliamsF250">GitHub profile <span aria-hidden="true">↗</span></a></div></div></header>
+<header class="page-hero"><div class="wrap"><p class="eyebrow">Experience &amp; skills</p><h1>Resume</h1><p class="role">Brock Williams</p><p class="lede">Industrial engineering and operations analytics, supported by three years of mechanical engineering studies and projects in facility design and optimization.</p><div class="links"><a class="btn primary" href="mailto:bmw064@uark.edu">bmw064@uark.edu</a><a class="btn" href="https://github.com/BrockWilliamsF250">GitHub profile <span aria-hidden="true">↗</span></a></div></div></header>
 <main id="main"><section class="block" id="experience" aria-labelledby="experience-heading">
       <div class="wrap">
         <p class="eyebrow">Course project &amp; methods</p>
@@ -59,7 +59,7 @@ css: styles.css
     </section><section class="block" aria-labelledby="resume-project-heading"><div class="wrap"><h2 id="resume-project-heading">See the work</h2><p class="lede">Explore both case studies for the analysis, visual evidence, and reasoning behind the recommendations.</p><div class="links"><a class="btn primary" href="posts/facility-layout/index.html">Facility layout project <span aria-hidden="true">→</span></a><a class="btn" href="posts/cubs-pitching/index.html">Cubs project <span aria-hidden="true">→</span></a></div></div></section></main>
 <footer>
   <div class="wrap footer-inner">
-    <div><a class="footer-name" href="index.html">Brock Williams</a><p>Facility planning &amp; operations analysis · E-Portfolio</p></div>
+    <div><a class="footer-name" href="index.html">Brock Williams</a><p>Industrial Engineering &amp; Operations Analytics · E-Portfolio</p></div>
     <a class="back-top" href="mailto:bmw064@uark.edu">bmw064@uark.edu <span aria-hidden="true">↗</span></a>
   </div>
   <div class="wrap credit">Design inspired by <a href="https://sambrown1244.github.io/">Sam Brown’s portfolio</a>. Cubs project completed with Sam Brown.</div>

@@ -226,7 +226,7 @@ css:
 <div class="project-return wrap"><a class="btn" href="../../projects.html">← Back to projects</a></div>
 <footer>
   <div class="wrap footer-inner">
-    <div><a class="footer-name" href="../../index.html">Brock Williams</a><p>Facility planning &amp; operations analysis · E-Portfolio</p></div>
+    <div><a class="footer-name" href="../../index.html">Brock Williams</a><p>Industrial Engineering &amp; Operations Analytics · E-Portfolio</p></div>
     <a class="back-top" href="mailto:bmw064@uark.edu">bmw064@uark.edu <span aria-hidden="true">↗</span></a>
   </div>
   <div class="wrap credit">Project description and charts adapted from the <a href="https://sambrown1244.github.io/cubs-pitching.html">original team project page</a>. Cubs project completed with Sam Brown.</div>
