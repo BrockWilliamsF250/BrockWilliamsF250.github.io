@@ -15,6 +15,7 @@
       <figcaption>Route and heatmap analysis makes proposed movement patterns and potential conflict areas visible.</figcaption>
     </figure>
     <p>For an electronics recovery facility, our team compared three layout concepts inside an existing building footprint. Route and heatmap analysis helped evaluate material flow, traffic interactions, and flexibility.</p>
+    <p><strong>My contribution:</strong> I ranked route priorities from the movement data, researched equipment and access-space requirements, sized the departments, and developed the three layouts and their heatmaps.</p>
     <div class="results" aria-label="Facility project at a glance">
       <div><strong>134,400</strong><span>square-foot facility</span></div>
       <div><strong>3</strong><span>layout alternatives</span></div>
@@ -35,6 +36,7 @@
           </div>
           <div>
             <p>Roster decisions often assume a healthy season. Our team built a two-stage stochastic integer program to select the Chicago Cubs’ 2027 pitching staff from the current roster and 53 free agents, then evaluated that roster across 200 simulated injury seasons.</p>
+            <p><strong>My contribution:</strong> Sam and I shared the work roughly equally across research, data preparation, model development, checking results, and presenting the findings.</p>
             <div class="results" aria-label="Project at a glance">
               <div><strong>200</strong><span>simulated seasons</span></div>
               <div><strong>$127M</strong><span>pitching budget</span></div>

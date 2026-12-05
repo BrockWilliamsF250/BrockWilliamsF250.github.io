@@ -71,6 +71,18 @@ css:
 </section>
 
 
+<section class="block" id="my-contribution" aria-labelledby="contribution-heading">
+  <div class="wrap">
+    <h2 id="contribution-heading">My contribution</h2>
+    <p class="lede">Sam and I shared the work roughly equally, with both of us involved throughout the research, modeling, analysis, and presentation.</p>
+    <dl class="facts">
+      <div><dt>Research and data preparation</dt><dd>I helped gather and organize pitcher projections, contract estimates, and injury histories. We worked together to keep the inputs consistent across players and connect the available data to the roster decisions we wanted to study.</dd></div>
+      <div><dt>Model development and checking</dt><dd>I collaborated on developing, running, and refining the optimization model and injury simulation. We reviewed the budget, roster, and availability constraints, checked how changes affected the recommendations, and compared solver results to test the implementation.</dd></div>
+      <div><dt>Analysis and communication</dt><dd>I helped compare the injury-aware and healthy-season plans, interpret the budget scenarios, and explain the findings in the presentation and project documentation. We shared responsibility for questioning the assumptions and making the recommendation understandable.</dd></div>
+    </dl>
+  </div>
+</section>
+
 <section class="block" id="process">
   <div class="wrap">
     <h2>Project development process</h2>
@@ -198,13 +210,14 @@ css:
 
 <section class="block" id="reflection" aria-labelledby="reflection-heading">
   <div class="wrap">
-    <h2 id="reflection-heading">Reflection</h2>
-    <p class="lede">What I took away from the project.</p>
+    <h2 id="reflection-heading">Challenges and what I learned</h2>
+    <p class="lede">How the revisions changed the way I approach an analytical project.</p>
     <div class="reflection-copy narrow">
-      <p>The biggest thing I took from this project was that getting a model to run is only part of the job. We started with a fairly simple roster selection problem, but the more useful question was what that roster would look like after injuries. That change made the project feel much closer to a real decision.</p>
-      <p>The result that stood out to me was the value of a sixth starter. I would have expected the model to focus mostly on the biggest names or the strongest projected statistics. Instead, planning for injuries made depth worth about one extra win at the same budget. It was a good example of how a model can challenge an assumption.</p>
-      <p>I also learned to be more careful about what the output actually means. Comparing the solver results and checking the injury scenarios helped build confidence in the model, but the assumptions still matter. Independent injuries, fixed contract prices, and a single season keep the comparison manageable while leaving room for a better model.</p>
-      <p>I can see the same idea applying to staffing, equipment availability, or project schedules. A useful plan needs to account for the resources that may actually be available and still hold up when something changes.</p>
+      <p><strong>Defining a useful problem took revision.</strong> Our original golf-course idea produced an answer without offering much of a decision. The first Cubs model also needed more work: choosing the most projected value under a budget left out what happened when pitchers were injured. I learned to question whether the model represented the decision before spending more time refining its output.</p>
+      <p><strong>The constraints needed as much attention as the objective.</strong> Our initial roster limit pushed too many innings onto call-ups. Working through that result helped me understand how a modeling choice can drive a recommendation. I learned to check whether the available capacity could cover the required workload and investigate unusual results rather than accept the solver's answer immediately.</p>
+      <p><strong>Data consistency was an ongoing task.</strong> When our projection source changed, we had to revisit the inputs so that players were still being compared on the same basis. That reinforced the importance of keeping sources and assumptions organized, especially when the model changes during a project.</p>
+      <p><strong>Checking the code and checking the decision were separate responsibilities.</strong> Agreement between solvers gave us confidence in the implementation, but we still had to examine the injury assumptions, innings allocation, and roster choices. I would bring that habit into another project: look closely at what the model is doing before presenting the headline number.</p>
+      <p>The sixth-starter result made the value of that process clear to me. Planning for injuries favored depth and improved expected performance by about one win at the same budget. I came away with a better understanding of how reserve capacity can support a plan when resources become unavailable, whether those resources are pitchers, employees, or equipment.</p>
     </div>
   </div>
 </section>
